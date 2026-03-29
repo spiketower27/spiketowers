@@ -29,4 +29,4 @@ func kill_player() -> void:
 	if game_manager.state == game_manager.State.RUNNING:
 		if sfx and sfx.has_method("play_death"):
 			sfx.play_death()
-		game_manager.end_game()
+		await game_manager.end_game()

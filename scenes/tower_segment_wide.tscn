@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(0.5, 6, 1)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.5, 6, 1)
+
+[node name="TowerSegmentWide" type="Node3D"]
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-3.35, 3, 0)
+groups = ["tower"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
+mesh = SubResource("2")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(3.35, 3, 0)
+groups = ["tower"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
+mesh = SubResource("2")

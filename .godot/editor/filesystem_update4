@@ -1,0 +1,10 @@
+res://scripts/obstacle_manager.gd
+res://scenes/rotating_obstacle.tscn
+res://scripts/obstacle_hitbox.gd
+res://scripts/spike_spawner.gd
+res://scripts/game_manager.gd
+res://scripts/player.gd
+res://scripts/tower_generator.gd
+res://scripts/ui_hud.gd
+res://scenes/spike.tscn
+res://scripts/sfx_manager.gd

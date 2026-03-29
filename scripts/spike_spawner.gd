@@ -19,19 +19,31 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventScreenTouch and event.pressed) and not (event is InputEventMouseButton and event.pressed):
 		return
-	if game_manager.state == game_manager.State.MENU:
-		game_manager.start_game()
+	if game_manager.state == game_manager.State.READY:
+		game_manager.start_run()
 		return
 	if game_manager.state != game_manager.State.RUNNING:
 		return
 	if available_spikes <= 0:
 		return
+	if not _ensure_player():
+		return
 	available_spikes -= 1
 	_fire_spike()
 
+func _ensure_player() -> bool:
+	if player != null and is_instance_valid(player):
+		return true
+	player = get_tree().get_first_node_in_group("player") as Node3D
+	return player != null
+
 func _fire_spike() -> void:
+	if not _ensure_player():
+		available_spikes += 1
+		return
 	var spike := _get_spike_from_pool()
 	if spike == null:
+		available_spikes += 1
 		return
 	spike.global_position = player.global_position + spawn_offset
 	var direction := Vector3(0.0, 1.0, 0.0)
@@ -69,7 +81,7 @@ func _get_spike_from_pool() -> Node:
 
 func _on_spike_stuck_to_tower() -> void:
 	available_spikes += 1
-	game_manager.register_combo(false)
+	game_manager.register_combo(randf() < 0.1)
 	if sfx and sfx.has_method("play_combo"):
 		sfx.play_combo()
 

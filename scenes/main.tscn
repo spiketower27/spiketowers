@@ -1,33 +1,47 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=15 format=3]
 
+[ext_resource type="Script" path="res://scripts/main_game.gd" id="0"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/spike.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/tower_segment.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/tower_segment_narrow.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/tower_segment_wide.tscn" id="12"]
 [ext_resource type="PackedScene" path="res://scenes/rotating_obstacle.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/moving_obstacle.tscn" id="13"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/spike_spawner.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/tower_generator.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/obstacle_manager.gd" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/sfx_manager.tscn" id="9"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="10"]
 
 [sub_resource type="Environment" id="1"]
 background_mode = 2
-background_color = Color(0.84, 0.84, 0.84, 1)
+background_color = Color(0.78, 0.8, 0.84, 1)
 ambient_light_source = 3
-ambient_light_color = Color(0.7, 0.7, 0.7, 1)
+ambient_light_color = Color(0.72, 0.74, 0.78, 1)
+ambient_light_energy = 0.85
+fog_enabled = true
+fog_light_color = Color(0.82, 0.84, 0.88, 1)
+fog_density = 0.022
+fog_aerial_perspective = 0.35
+fog_sky_affect = 0.4
 
 [node name="Main" type="Node3D"]
+script = ExtResource("0")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("1")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 4, 10)
-rotation = Vector3(-0.45, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 10)
 current = true
+script = ExtResource("10")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.6, 0.7, 0)
+light_color = Color(0.98, 0.96, 0.92, 1)
+light_energy = 1.1
 
 [node name="Player" parent="." instance=ExtResource("1")]
 position = Vector3(0, 0.8, 0)
@@ -39,10 +53,13 @@ spike_scene = ExtResource("2")
 [node name="TowerGenerator" type="Node3D" parent="."]
 script = ExtResource("7")
 segment_scene = ExtResource("3")
+segment_variants = [ExtResource("11"), ExtResource("12")]
+variant_pick_chance = 0.48
 
 [node name="ObstacleManager" type="Node3D" parent="."]
 script = ExtResource("8")
 obstacle_scene = ExtResource("4")
+alternate_obstacle_scene = ExtResource("13")
 
 [node name="HUD" parent="." instance=ExtResource("5")]
 
