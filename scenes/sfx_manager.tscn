@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sfx_manager.gd" id="1"]
+
+[node name="SfxManager" type="Node"]
+script = ExtResource("1")
+groups = ["sfx"]
+
+[node name="SpikeAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -5.0
+
+[node name="ComboAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+
+[node name="DeathAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+
+[node name="UiAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
